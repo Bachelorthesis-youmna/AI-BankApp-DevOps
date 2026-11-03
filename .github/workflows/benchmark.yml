@@ -1,0 +1,47 @@
+name: Maven CI Benchmark
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and Test in Docker
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Docker-Buildumgebung erstellen
+        run: docker build --file Dockerfile.ci --tag bankapp-ci .github
+
+      - name: Maven-Build mit Tests
+        shell: bash
+        run: |
+          set +e
+          docker run --rm \
+            --mount "type=bind,source=${GITHUB_WORKSPACE},target=/workspace" \
+            bankapp-ci 2>&1 | tee maven.log
+
+          statuses=("${PIPESTATUS[@]}")
+          if [ "${statuses[0]}" -ne 0 ]; then
+            exit "${statuses[0]}"
+          fi
+          exit "${statuses[1]}"
+
+      - name: Diagnoseartefakte speichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maven-diagnostics
+          path: |
+            maven.log
+            target/surefire-reports/**
+          if-no-files-found: warn

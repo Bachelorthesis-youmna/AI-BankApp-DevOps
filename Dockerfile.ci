@@ -1,0 +1,6 @@
+# Build environment for the benchmark; the application Dockerfile is separate.
+FROM maven:3.9.9-eclipse-temurin-21
+
+WORKDIR /workspace
+
+CMD ["mvn", "-B", "clean", "verify"]

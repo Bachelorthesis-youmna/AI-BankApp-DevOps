@@ -1,14 +1,8 @@
 name: DevSecOps Main Pipeline
 
 on:
-  push:
-    branches: [ main, devsecops, k8s ]
-    paths-ignore:
-      - '**.md'
-      - '.gitignore'
-      - 'LICENSE'
-      - 'screenshots/**'
-      - 'scripts/**'
+  # Keep scans and deployment separate from the benchmark builds.
+  workflow_dispatch:
 
 permissions:
   id-token: write
