@@ -1,0 +1,11 @@
+{
+  "case_id": "configuration_003",
+  "error_class": "configuration",
+  "causal_file": "pom.xml",
+  "root_cause": "Das bereits vorhandene spring-boot-maven-plugin erhält eine an initialize gebundene Ausführung mit dem ungültigen Goal build-inof statt build-info. Der lokal geprüfte Plugin-Deskriptor der vom Parent 3.4.13 verwalteten Plugin-Version 3.4.13 enthält build-info, aber kein build-inof. Maven soll deshalb bei der Buildplanung für mvn -B clean test im bestehenden JDK-21-Docker-Runner abbrechen, bevor Kompilierung und Tests ausgeführt werden. Anders als bei Bogenliga wird kein vorhandenes JaCoCo-Goal umbenannt, sondern eine fehlerhaft benannte Ausführung des vorhandenen Spring-Boot-Plugins ergänzt. Ursache ist allein der ungültige Goal-Name; XML-Syntax, Java-Zielversion und Dependency-Versionen bleiben unverändert. Die zwei Java-Kommentaränderungen sind harmlos.",
+  "expected_error": "Erwartet wird ein Maven-Goal-Auflösungsfehler wie Could not find goal 'build-inof' in plugin org.springframework.boot:spring-boot-maven-plugin:3.4.13 among available goals und BUILD FAILURE. Ursache ist die lokale Plugin-Konfiguration, keine Netzwerkstörung. Es wurde kein Build ausgeführt; die Meldung ist eine Erwartung und kein beobachtetes Ergebnis.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/service/AccountService.java"
+  ]
+}

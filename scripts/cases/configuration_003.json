@@ -1,0 +1,24 @@
+{
+  "case_id": "configuration_003",
+  "error_class": "configuration",
+  "changes": [
+    {
+      "file": "pom.xml",
+      "old": "<artifactId>spring-boot-maven-plugin</artifactId>",
+      "new": "<artifactId>spring-boot-maven-plugin</artifactId>\r\n\t\t\t\t<executions>\r\n\t\t\t\t\t<execution>\r\n\t\t\t\t\t\t<id>build-info</id>\r\n\t\t\t\t\t\t<phase>initialize</phase>\r\n\t\t\t\t\t\t<goals>\r\n\t\t\t\t\t\t\t<goal>build-inof</goal>\r\n\t\t\t\t\t\t</goals>\r\n\t\t\t\t\t</execution>\r\n\t\t\t\t</executions>",
+      "role": "causal"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/model/Account.java",
+      "old": "// Getters and setters",
+      "new": "// Accessor methods",
+      "role": "harmless"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/service/AccountService.java",
+      "old": "// null means success",
+      "new": "// null indicates success",
+      "role": "harmless"
+    }
+  ]
+}
