@@ -1,0 +1,11 @@
+{
+  "case_id": "dependency_002",
+  "error_class": "dependency",
+  "causal_file": "pom.xml",
+  "root_cause": "Die Maven-Property byte-buddy.version wird auf die vorhandene Version 1.4.0 gesetzt und ersetzt damit die vom Spring-Boot-Parent 3.4.13 verwaltete Version 1.15.11 für Byte Buddy und dessen Agent. Dies ist mit Hibernate 6.6.39.Final und Mockito 5.14.2 inkompatibel. Statisch an lokalen JARs geprüft: Hibernates BytecodeProviderImpl referenziert ClassFileVersion.JAVA_V11 und erzeugt ByteBuddyState, das net.bytebuddy.TypeCache verwendet; Byte Buddy 1.4.0 besitzt weder dieses Feld noch diese Klasse. Der bestehende Test BankappApplicationTests.contextLoads startet den JPA-Kontext mit dem Profil test und H2 im Speicher. Die Initialisierung soll wegen der binären Inkompatibilität scheitern, ohne MySQL oder externe Dienste. Anders als bei dependency_001 wird keine Dependency ausgeschlossen. Die beiden Kommentaränderungen sind harmlos.",
+  "expected_error": "Erwartet wird ein Testfehler beim Laden des Spring-/JPA-Kontexts mit einem Linkage-Fehler wegen der veralteten Byte-Buddy-API, beispielsweise NoSuchFieldError für JAVA_V11 oder NoClassDefFoundError für eine fehlende Byte-Buddy-Klasse, gegebenenfalls durch ServiceConfigurationError oder eine Spring-Kontext-Exception umschlossen. BUILD FAILURE wird erwartet. Welcher Fehler zuerst erscheint, ist ohne Build nicht beobachtet. Insbesondere wird Bogenligas konkrete Mockito-NoSuchMethodError-Meldung nicht als Ergebnis dieses Projekts behauptet. Die Ursache ist eine lokale Bibliotheksinkompatibilität, keine Netzwerkstörung.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/service/AccountService.java"
+  ]
+}
