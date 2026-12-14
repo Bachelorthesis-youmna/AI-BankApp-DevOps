@@ -1,0 +1,11 @@
+{
+  "case_id": "dependency_003",
+  "error_class": "dependency",
+  "causal_file": "pom.xml",
+  "root_cause": "Die Maven-Property spring-security.version wird auf die vorhandene Version 5.0.12.RELEASE gesetzt und ersetzt die vom Spring-Boot-Parent 3.4.13 verwaltete Spring-Security-BOM 6.4.13. Die unveränderte Produktivklasse src/main/java/com/example/bankapp/config/SecurityConfig.java ruft HttpSecurity.authorizeHttpRequests(auth -> ...) auf. Die lokalen Original-JARs belegen: HttpSecurity in 6.4.13 enthält authorizeHttpRequests, in 5.0.12.RELEASE fehlt die Methode. Damit passt die Dependency-API nicht mehr zum Quellcode. Erwartet wird ein Kompilierungsfehler beim bestehenden Docker-Runner maven:3.9-eclipse-temurin-21 mit mvn -B clean test, vor der Testausführung und ohne MySQL oder externe Dienste. Anders als bei Bogenliga wird die API-Inkompatibilität durch einen Downgrade statt ein Update erzeugt. Anders als bei dependency_001 wird nichts ausgeschlossen; anders als bei dependency_002 betrifft der Konflikt die vom Produktivcode direkt aufgerufene Spring-Security-API statt Byte Buddy zur Testlaufzeit. Die beiden Kommentaränderungen sind harmlos.",
+  "expected_error": "Erwartet wird ein Compilerfehler in SecurityConfig.java wie cannot find symbol mit Bezug auf authorizeHttpRequests und HttpSecurity sowie BUILD FAILURE. Weitere Compilerdiagnosen wegen der inkompatiblen Spring-Security-Generation können hinzukommen; eine genaue Reihenfolge wird nicht behauptet. Ursache ist die geänderte Dependency-Version, kein neu eingeführter Java-Syntaxfehler oder Netzwerkproblem. Es wurde kein Build ausgeführt; die Meldungen beschreiben erwartete, noch nicht beobachtete Ergebnisse.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/service/AccountService.java"
+  ]
+}
