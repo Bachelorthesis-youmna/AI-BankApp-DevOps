@@ -56,7 +56,7 @@ public class AccountService implements UserDetailsService {
 
     @Transactional
     public boolean withdraw(Account account, BigDecimal amount) {
-        if (account.getBalance().compareTo(amount) < 0) {
+        if (account.getBalance().compareTo(amount) <= 0) {
             return false;
         }
         account.setBalance(account.getBalance().subtract(amount));

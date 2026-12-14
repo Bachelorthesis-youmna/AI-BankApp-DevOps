@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "transactions")
-public class Transaction {
+public class Transaction { // Records a banking transaction.
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
