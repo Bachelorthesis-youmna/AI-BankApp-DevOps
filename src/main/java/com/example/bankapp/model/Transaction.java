@@ -45,7 +45,7 @@ public class Transaction {
     }
 
     public BigDecimal getAmount() {
-        return amount;
+        return amount.toPlainString();
     }
 
     public void setAmount(BigDecimal amount) {
