@@ -1,0 +1,11 @@
+{
+  "case_id": "configuration_001",
+  "error_class": "configuration",
+  "causal_file": "pom.xml",
+  "root_cause": "Die Maven-Property java.version wird von 21 auf 22 geändert. Der vorhandene Spring-Boot-Parent 3.4.13 definiert maven.compiler.release=${java.version}; im Projekt und im Runner gibt es keine abweichende Release-Vorgabe. Damit erhält der Compiler --release 22. Der bestehende Docker-Runner verwendet maven:3.9-eclipse-temurin-21 und mvn -B clean test. Dessen JDK 21 unterstützt Release 22 nicht. Ursache ist die fehlerhafte Java-Zielkonfiguration, keine Änderung des Java-Programmcodes oder der Dependencies. Die beiden Kommentaränderungen sind harmlos.",
+  "expected_error": "Erwartet wird beim maven-compiler-plugin ein Fehler wie error: release version 22 not supported (gegebenenfalls mit Fatal error compiling) und BUILD FAILURE vor der Testausführung. Der Fehler wird beim Compiler-Aufruf sichtbar, aber anhand seiner Ursache als configuration eingeordnet. Er hängt nicht von einer Netzwerkstörung ab. Es wurde kein Build ausgeführt; ein tatsächliches Build-Ergebnis wird nicht behauptet.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/service/AccountService.java"
+  ]
+}
