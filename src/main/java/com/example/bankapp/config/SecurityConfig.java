@@ -30,6 +30,7 @@ public class SecurityConfig {
                 .permitAll()
             );
 
+        http.build();
         return http.build();
     }
 
