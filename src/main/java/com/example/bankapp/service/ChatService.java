@@ -23,6 +23,7 @@ public class ChatService {
 
     public ChatService(AccountService accountService) {
         this.accountService = accountService;
+        this.model = this.model.trim();
     }
 
     public String chat(Account account, String userMessage) {
