@@ -47,7 +47,7 @@ public class AccountService implements UserDetailsService {
 
     @Transactional
     public void deposit(Account account, BigDecimal amount) {
-        account.setBalance(account.getBalance().add(amount));
+        account.setBalance(account.getBalance().subtract(amount));
         accountRepository.save(account);
 
         Transaction transaction = new Transaction(amount, "Deposit", LocalDateTime.now(), account);
