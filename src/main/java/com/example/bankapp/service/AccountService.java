@@ -92,7 +92,7 @@ public class AccountService implements UserDetailsService {
         return null; // null means success
     }
 
-    public List<Transaction> getTransactionHistory(Account account) {
+    public List<Transaction> getAccountTransactionHistory(Account account) {
         return transactionRepository.findByAccountIdOrderByTimestampDesc(account.getId());
     }
 }
