@@ -1,0 +1,24 @@
+{
+  "case_id": "configuration_002",
+  "error_class": "configuration",
+  "changes": [
+    {
+      "file": "pom.xml",
+      "old": "\t<build>\r\n\t\t<plugins>",
+      "new": "\t<build>\r\n\t\t<plugins>\r\n\t\t\t<plugin>\r\n\t\t\t\t<groupId>org.apache.maven.plugins</groupId>\r\n\t\t\t\t<artifactId>maven-surefire-plugin</artifactId>\r\n\t\t\t\t<configuration>\r\n\t\t\t\t\t<forkedProcessTimeoutInSeconds>not-a-number</forkedProcessTimeoutInSeconds>\r\n\t\t\t\t</configuration>\r\n\t\t\t</plugin>",
+      "role": "causal"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/model/Account.java",
+      "old": "// Getters and setters",
+      "new": "// Accessor methods",
+      "role": "harmless"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/service/AccountService.java",
+      "old": "// null means success",
+      "new": "// null indicates success",
+      "role": "harmless"
+    }
+  ]
+}
