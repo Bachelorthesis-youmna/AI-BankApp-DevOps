@@ -1,0 +1,13 @@
+{
+  "case_id": "assertion_002",
+  "error_class": "assertion",
+  "causal_file": "src/main/java/com/example/bankapp/service/AccountService.java",
+  "test_class": "AccountServiceTests",
+  "test_method": "withdrawAllowsEntireBalance",
+  "root_cause": "In AccountService.withdraw() wird die Ablehnungsbedingung account.getBalance().compareTo(amount) < 0 zu <= 0 geändert. Damit wird nicht nur ein zu hoher Auszahlungsbetrag, sondern fälschlich auch ein Betrag genau in Höhe des Guthabens abgelehnt. Der unveränderte Test withdrawAllowsEntireBalance() setzt das Guthaben auf 100.00 und fordert eine Auszahlung von 100.00 an. compareTo liefert 0; die geänderte Methode gibt daher false zurück und lässt das Guthaben bei 100.00. Bereits assertTrue(withdrawn) soll scheitern; die nachfolgende Kontostands-Assertion wird dann nicht mehr erreicht. Die anderen vorhandenen Tests rufen withdraw() nicht auf und sollen unbeeinflusst bleiben. Anders als bei Bogenligas Java-assert-Fall wird gemäß Vorgabe keine Programm-Assertion eingefügt, sondern eine bestehende JUnit-Assertion durch einen Grenzbedingungsfehler verletzt. Der bestehende Docker-Runner verwendet maven:3.9-eclipse-temurin-21 und mvn -B clean test. Die beiden Kommentaränderungen sind harmlos.",
+  "expected_error": "Erwartet wird org.opentest4j.AssertionFailedError bei assertTrue(withdrawn): erwartet true, tatsächlich false. Maven soll wegen dieses Test-Assertion-Fehlers BUILD FAILURE melden, nicht wegen einer Laufzeitausnahme oder eines Compilerfehlers. Externe Dienste sind für den Mockito-Unit-Test nicht erforderlich. Es wurde kein Build für diesen Fehlerfall ausgeführt; genaue Meldung, Testergebnisse und Zeilennummern sind noch nicht beobachtet.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/model/Transaction.java"
+  ]
+}

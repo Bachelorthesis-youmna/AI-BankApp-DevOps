@@ -1,0 +1,24 @@
+{
+  "case_id": "assertion_002",
+  "error_class": "assertion",
+  "changes": [
+    {
+      "file": "src/main/java/com/example/bankapp/service/AccountService.java",
+      "old": "if (account.getBalance().compareTo(amount) < 0) {",
+      "new": "if (account.getBalance().compareTo(amount) <= 0) {",
+      "role": "causal"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/model/Account.java",
+      "old": "// Getters and setters",
+      "new": "// Accessor methods",
+      "role": "harmless"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/model/Transaction.java",
+      "old": "public class Transaction {",
+      "new": "public class Transaction { // Records a banking transaction.",
+      "role": "harmless"
+    }
+  ]
+}
