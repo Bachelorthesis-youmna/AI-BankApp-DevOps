@@ -39,7 +39,7 @@ public class Account implements UserDetails {
         this.balance = BigDecimal.ZERO;
     }
 
-    // Getters and setters
+    // Accessor methods
 
     public Long getId() {
         return id;
