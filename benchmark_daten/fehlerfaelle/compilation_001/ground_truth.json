@@ -1,0 +1,11 @@
+{
+  "case_id": "compilation_001",
+  "error_class": "compilation",
+  "causal_file": "src/main/java/com/example/bankapp/service/AccountService.java",
+  "root_cause": "Die vorhandene Produktivmethode AccountService.getTransactionHistory(Account) wird in getAccountTransactionHistory(Account) umbenannt, ohne die Aufrufstellen in ChatService.chat und BankController zu aktualisieren. Beide verwenden weiterhin accountService.getTransactionHistory(account). Da AccountService die alte Methode nicht mehr deklariert und keine passende geerbte Methode besitzt, kann javac die Aufrufe nicht auflösen. Mit dem bestehenden Docker-Runner maven:3.9-eclipse-temurin-21 und mvn -B clean test soll die Kompilierung vor den Tests scheitern. Die Ursache liegt in der unvollständigen Methodenumbenennung, nicht in Dependencies oder der Maven-Konfiguration. Die Kommentaränderungen in Account und Transaction beeinflussen den Java-Code nicht.",
+  "expected_error": "Erwartet wird cannot find symbol mit Bezug auf die Methode getTransactionHistory(com.example.bankapp.model.Account) und den Typ AccountService an den unveränderten Aufrufstellen in ChatService.java und BankController.java, gefolgt von BUILD FAILURE. Es wurde kein Build ausgeführt; genaue Meldungsreihenfolge und Zeilennummern werden nicht als beobachtet angegeben.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/model/Transaction.java"
+  ]
+}
