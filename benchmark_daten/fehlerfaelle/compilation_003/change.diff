@@ -1,0 +1,39 @@
+diff --git a/src/main/java/com/example/bankapp/model/Account.java b/src/main/java/com/example/bankapp/model/Account.java
+index a85b5c5..d7fd14a 100644
+--- a/src/main/java/com/example/bankapp/model/Account.java
++++ b/src/main/java/com/example/bankapp/model/Account.java
+@@ -39,7 +39,7 @@ public class Account implements UserDetails {
+         this.balance = BigDecimal.ZERO;
+     }
+ 
+-    // Getters and setters
++    // Accessor methods
+ 
+     public Long getId() {
+         return id;
+diff --git a/src/main/java/com/example/bankapp/model/Transaction.java b/src/main/java/com/example/bankapp/model/Transaction.java
+index 799de06..c77dad0 100644
+--- a/src/main/java/com/example/bankapp/model/Transaction.java
++++ b/src/main/java/com/example/bankapp/model/Transaction.java
+@@ -61,7 +61,7 @@ public class Transaction {
+     }
+ 
+     public LocalDateTime getTimestamp() {
+-        return timestamp;
++        return timestamp
+     }
+ 
+     public void setTimestamp(LocalDateTime timestamp) {
+diff --git a/src/main/java/com/example/bankapp/service/AccountService.java b/src/main/java/com/example/bankapp/service/AccountService.java
+index 5fbffbf..3a4d6a2 100644
+--- a/src/main/java/com/example/bankapp/service/AccountService.java
++++ b/src/main/java/com/example/bankapp/service/AccountService.java
+@@ -89,7 +89,7 @@ public class AccountService implements UserDetailsService {
+         transactionRepository.save(new Transaction(amount, "Transfer Out", now, from));
+         transactionRepository.save(new Transaction(amount, "Transfer In", now, to));
+ 
+-        return null; // null means success
++        return null; // null indicates success
+     }
+ 
+     public List<Transaction> getTransactionHistory(Account account) {

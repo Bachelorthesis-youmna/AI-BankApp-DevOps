@@ -61,7 +61,7 @@ public class Transaction {
     }
 
     public LocalDateTime getTimestamp() {
-        return timestamp;
+        return timestamp
     }
 
     public void setTimestamp(LocalDateTime timestamp) {
