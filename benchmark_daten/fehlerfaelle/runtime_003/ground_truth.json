@@ -1,0 +1,13 @@
+{
+  "case_id": "runtime_003",
+  "error_class": "runtime",
+  "causal_file": "src/main/java/com/example/bankapp/service/ChatService.java",
+  "test_class": "BankappApplicationTests",
+  "test_method": "contextLoads",
+  "root_cause": "Im vorhandenen ChatService-Konstruktor wird nach der Zuweisung von accountService die Normalisierung this.model = this.model.trim(); ergänzt. Das String-Feld model hat keinen Initialwert und wird per @Value(\"${ollama.model}\") injiziert. Spring führt diese Feldinjektion erst nach dem Konstruktor aus; beim neuen trim()-Aufruf ist this.model daher noch null. Der Aufruf kompiliert, verursacht aber eine NullPointerException. Der unveränderte @SpringBootTest BankappApplicationTests.contextLoads() erzeugt die als @Service registrierte ChatService-Bean beim Kontextaufbau, vor seinem leeren Methodenrumpf. Der Fehler ist ein vorzeitiger Zugriff auf ein erst später injiziertes Feld, keine ungültige BCrypt-Stärke, kein doppelter Builder-Abschluss und keine Dependency-Inkompatibilität. Es wird keine eigene throw-Anweisung eingefügt und chat() wird nicht aufgerufen; Ollama oder andere externe Dienste werden nicht kontaktiert. Bogenligas Dateizugriffsmechanismus wird mangels entsprechender Initialisierung nicht übernommen. Der bestehende Docker-Runner verwendet maven:3.9-eclipse-temurin-21 und mvn -B clean test mit dem H2-Testprofil. Die beiden Kommentaränderungen sind harmlos.",
+  "expected_error": "Erwartet wird eine java.lang.NullPointerException im ChatService-Konstruktor beim Aufruf von trim() auf this.model, umschlossen von Spring-Bean-Erzeugungsfehlern wie BeanInstantiationException oder BeanCreationException, gegebenenfalls UnsatisfiedDependencyException. Der Kontexttest soll als Testfehler und Maven mit BUILD FAILURE enden, nicht wegen einer fehlgeschlagenen Assertion. Es wurde kein Build ausgeführt; genaue Meldung, Zeilennummern und Wrapper-Kette sind noch nicht beobachtet.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/service/AccountService.java"
+  ]
+}

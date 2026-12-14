@@ -1,0 +1,24 @@
+{
+  "case_id": "runtime_003",
+  "error_class": "runtime",
+  "changes": [
+    {
+      "file": "src/main/java/com/example/bankapp/service/ChatService.java",
+      "old": "this.accountService = accountService;",
+      "new": "this.accountService = accountService;\r\n        this.model = this.model.trim();",
+      "role": "causal"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/model/Account.java",
+      "old": "// Getters and setters",
+      "new": "// Accessor methods",
+      "role": "harmless"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/service/AccountService.java",
+      "old": "// null means success",
+      "new": "// null indicates success",
+      "role": "harmless"
+    }
+  ]
+}
