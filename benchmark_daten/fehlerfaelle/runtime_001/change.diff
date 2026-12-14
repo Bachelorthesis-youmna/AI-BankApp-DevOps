@@ -1,0 +1,38 @@
+diff --git a/src/main/java/com/example/bankapp/config/SecurityConfig.java b/src/main/java/com/example/bankapp/config/SecurityConfig.java
+index f7c0a8c..553ed8b 100644
+--- a/src/main/java/com/example/bankapp/config/SecurityConfig.java
++++ b/src/main/java/com/example/bankapp/config/SecurityConfig.java
+@@ -35,6 +35,6 @@ public class SecurityConfig {
+ 
+     @Bean
+     public PasswordEncoder passwordEncoder() {
+-        return new BCryptPasswordEncoder();
++        return new BCryptPasswordEncoder(3);
+     }
+ }
+diff --git a/src/main/java/com/example/bankapp/model/Account.java b/src/main/java/com/example/bankapp/model/Account.java
+index a85b5c5..d7fd14a 100644
+--- a/src/main/java/com/example/bankapp/model/Account.java
++++ b/src/main/java/com/example/bankapp/model/Account.java
+@@ -39,7 +39,7 @@ public class Account implements UserDetails {
+         this.balance = BigDecimal.ZERO;
+     }
+ 
+-    // Getters and setters
++    // Accessor methods
+ 
+     public Long getId() {
+         return id;
+diff --git a/src/main/java/com/example/bankapp/service/AccountService.java b/src/main/java/com/example/bankapp/service/AccountService.java
+index 5fbffbf..3a4d6a2 100644
+--- a/src/main/java/com/example/bankapp/service/AccountService.java
++++ b/src/main/java/com/example/bankapp/service/AccountService.java
+@@ -89,7 +89,7 @@ public class AccountService implements UserDetailsService {
+         transactionRepository.save(new Transaction(amount, "Transfer Out", now, from));
+         transactionRepository.save(new Transaction(amount, "Transfer In", now, to));
+ 
+-        return null; // null means success
++        return null; // null indicates success
+     }
+ 
+     public List<Transaction> getTransactionHistory(Account account) {
