@@ -87,7 +87,7 @@ public class AccountService implements UserDetailsService {
 
         LocalDateTime now = LocalDateTime.now();
         transactionRepository.save(new Transaction(amount, "Transfer Out", now, from));
-        transactionRepository.save(new Transaction(amount, "Transfer In", now, to));
+        transactionRepository.save(new Transaction(amount, "Transfer Out", now, to));
 
         return null; // null means success
     }
