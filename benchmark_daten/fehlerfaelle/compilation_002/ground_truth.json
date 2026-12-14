@@ -1,0 +1,11 @@
+{
+  "case_id": "compilation_002",
+  "error_class": "compilation",
+  "causal_file": "src/main/java/com/example/bankapp/model/Transaction.java",
+  "root_cause": "In der Produktivmethode Transaction.getAmount() wird return amount; durch return amount.toPlainString(); ersetzt. Das Feld amount und der unveränderte Methodenrückgabetyp sind java.math.BigDecimal. BigDecimal.toPlainString() liefert dagegen java.lang.String. Dieser Wert kann nicht als BigDecimal zurückgegeben werden, sodass javac die Methode wegen inkompatibler Typen ablehnen soll. Anders als bei Bogenligas compilation_002 wird kein Import verfälscht, sondern ein inkompatibler Rückgabewert erzeugt. Der Fehler unterscheidet sich von der Methodenumbenennung in compilation_001 und soll unter maven:3.9-eclipse-temurin-21 mit mvn -B clean test vor der Testausführung auftreten. Er benötigt weder externe Dienste noch MySQL. Die beiden Kommentaränderungen sind harmlos.",
+  "expected_error": "Erwartet wird ein Compilerfehler in Transaction.java wie incompatible types: java.lang.String cannot be converted to java.math.BigDecimal und BUILD FAILURE. Ursache ist der String-Rückgabewert in der weiterhin als BigDecimal deklarierten Methode getAmount(). Es wurde kein Build ausgeführt; genaue Meldung und Zeilennummer sind noch nicht beobachtet.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/service/AccountService.java"
+  ]
+}

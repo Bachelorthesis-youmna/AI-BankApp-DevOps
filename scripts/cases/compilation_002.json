@@ -1,0 +1,24 @@
+{
+  "case_id": "compilation_002",
+  "error_class": "compilation",
+  "changes": [
+    {
+      "file": "src/main/java/com/example/bankapp/model/Transaction.java",
+      "old": "return amount;",
+      "new": "return amount.toPlainString();",
+      "role": "causal"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/model/Account.java",
+      "old": "// Getters and setters",
+      "new": "// Accessor methods",
+      "role": "harmless"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/service/AccountService.java",
+      "old": "// null means success",
+      "new": "// null indicates success",
+      "role": "harmless"
+    }
+  ]
+}
