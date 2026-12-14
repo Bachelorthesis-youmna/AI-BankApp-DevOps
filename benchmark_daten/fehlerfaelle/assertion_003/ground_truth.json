@@ -1,0 +1,13 @@
+{
+  "case_id": "assertion_003",
+  "error_class": "assertion",
+  "causal_file": "src/main/java/com/example/bankapp/service/AccountService.java",
+  "test_class": "AccountServiceTests",
+  "test_method": "transferRecordsIncomingTransactionForRecipient",
+  "root_cause": "In AccountService.transferAmount() wird ausschließlich der Transaktionstyp der Empfängerbuchung von Transfer In auf Transfer Out geändert. Betrag, Zeitpunkt, Empfängerreferenz, Reihenfolge der beiden Buchungen und Guthabenberechnung bleiben unverändert. Der vorhandene Test transferRecordsIncomingTransactionForRecipient() überweist 20.00 von alice an bob, erfasst die zwei gespeicherten Transaction-Objekte per Mockito-ArgumentCaptor und prüft beim zweiten Objekt den Typ Transfer In. Dieses Objekt gehört weiterhin zum Empfänger, enthält nach der Änderung jedoch Transfer Out. Damit wird die fachliche Bedingung verletzt, dass eine eingehende Überweisung als Eingangsbewegung gekennzeichnet ist. Anders als bei Bogenligas Vorbedingungsfehler wird eine falsche fachliche Buchungskennzeichnung erzeugt. Die weiteren vorhandenen Tests verwenden transferAmount() nicht und sollen unbeeinflusst bleiben. Der Unit-Test nutzt Repository-Mocks; MySQL, Netzwerkverbindungen und externe Dienste sind nicht erforderlich. Der bestehende Docker-Runner verwendet maven:3.9-eclipse-temurin-21 und mvn -B clean test. Die beiden Kommentaränderungen sind harmlos.",
+  "expected_error": "Erwartet wird org.opentest4j.AssertionFailedError bei assertEquals(\"Transfer In\", incoming.getType()): erwartet Transfer In, tatsächlich Transfer Out. Die vorherigen Guthabenprüfungen sollen erfolgreich bleiben. Maven soll wegen dieser JUnit-Assertion mit BUILD FAILURE enden, nicht wegen eines Compilerfehlers oder einer Laufzeitausnahme. Es wurde kein Build für diesen Fehlerfall ausgeführt; genaue Meldung, Zeilennummern und tatsächliche Testergebnisse sind noch nicht beobachtet.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/model/Transaction.java"
+  ]
+}

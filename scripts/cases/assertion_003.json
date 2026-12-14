@@ -1,0 +1,24 @@
+{
+  "case_id": "assertion_003",
+  "error_class": "assertion",
+  "changes": [
+    {
+      "file": "src/main/java/com/example/bankapp/service/AccountService.java",
+      "old": "transactionRepository.save(new Transaction(amount, \"Transfer In\", now, to));",
+      "new": "transactionRepository.save(new Transaction(amount, \"Transfer Out\", now, to));",
+      "role": "causal"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/model/Account.java",
+      "old": "// Getters and setters",
+      "new": "// Accessor methods",
+      "role": "harmless"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/model/Transaction.java",
+      "old": "public class Transaction {",
+      "new": "public class Transaction { // Records a banking transaction.",
+      "role": "harmless"
+    }
+  ]
+}
