@@ -1,0 +1,13 @@
+{
+  "case_id": "runtime_002",
+  "error_class": "runtime",
+  "causal_file": "src/main/java/com/example/bankapp/config/SecurityConfig.java",
+  "test_class": "BankappApplicationTests",
+  "test_method": "contextLoads",
+  "root_cause": "In der vorhandenen @Bean-Methode SecurityConfig.securityFilterChain(HttpSecurity) wird vor return http.build(); ein weiterer Aufruf http.build(); eingefügt. Damit wird derselbe HttpSecurity-Builder zweimal abgeschlossen. Die lokal geprüfte Implementierung AbstractSecurityBuilder.build() in Spring Security 6.4.13 erlaubt nur einen Build-Aufruf und wirft beim zweiten Aufruf AlreadyBuiltException. Beide Aufrufe sind typkorrekt; die bestehende Methodensignatur throws Exception bleibt unverändert. Der unveränderte @SpringBootTest BankappApplicationTests.contextLoads() erreicht die Methode beim Erzeugen der SecurityFilterChain-Bean während der Kontextinitialisierung, vor seinem leeren Methodenrumpf. Es wird keine eigene throw-Anweisung eingefügt. Anders als bei runtime_001 handelt es sich um den doppelten Abschluss eines zustandsbehafteten Builders, nicht um eine ungültige BCrypt-Stärke. Bogenligas simulierte SQLException lässt sich mit dem einzigen vorhandenen Kontexttest nicht direkt übernehmen. Der bestehende Docker-Runner maven:3.9-eclipse-temurin-21 mit mvn -B clean test und H2-Testprofil benötigt keine externen Dienste. Die zwei Kommentaränderungen sind harmlos.",
+  "expected_error": "Erwartet wird org.springframework.security.config.annotation.AlreadyBuiltException: This object has already been built, ausgelöst vom zweiten http.build(). Spring soll die Exception beim Erzeugen der SecurityFilterChain-Bean umschließen, beispielsweise mit BeanCreationException beziehungsweise BeanInstantiationException. Der Kontexttest soll als Testfehler und Maven mit BUILD FAILURE enden, nicht wegen einer Assertion. Es wurde kein Build ausgeführt; die genaue Wrapper-Kette und Ausgabe sind noch nicht beobachtet.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/service/AccountService.java"
+  ]
+}
