@@ -1,0 +1,13 @@
+{
+  "case_id": "runtime_001",
+  "error_class": "runtime",
+  "causal_file": "src/main/java/com/example/bankapp/config/SecurityConfig.java",
+  "test_class": "BankappApplicationTests",
+  "test_method": "contextLoads",
+  "root_cause": "In der vorhandenen @Bean-Methode SecurityConfig.passwordEncoder() wird der Standardkonstruktor BCryptPasswordEncoder() durch BCryptPasswordEncoder(3) ersetzt. Die int-Überladung existiert und kompiliert; der Konstruktor prüft die BCrypt-Stärke jedoch zur Laufzeit und akzeptiert nur Werte von 4 bis 31. Der Wert 3 führt daher zu IllegalArgumentException mit der Meldung Bad strength. Der unveränderte @SpringBootTest contextLoads() lädt die Anwendungskonfiguration; Spring erzeugt die PasswordEncoder-Bean, unter anderem als Konstruktorabhängigkeit von AccountService. Der Fehler tritt beim Kontextaufbau für diesen Test vor dessen leerem Methodenrumpf auf. Es wird keine zusätzliche throw-Anweisung eingefügt und keine Dependency geändert. Anders als bei Bogenligas GZIP/EOF-Fall wird ein ungültiges Konstruktorargument im erreichten Initialisierungspfad verwendet. Der bestehende Docker-Runner maven:3.9-eclipse-temurin-21 mit mvn -B clean test benötigt dafür keine externen Dienste; das Testprofil verwendet H2 im Speicher. Die beiden Kommentaränderungen sind harmlos.",
+  "expected_error": "Erwartet wird java.lang.IllegalArgumentException: Bad strength aus dem BCryptPasswordEncoder-Konstruktor, umschlossen von Spring-Bean-Erzeugungsfehlern (beispielsweise BeanCreationException oder BeanInstantiationException, gegebenenfalls UnsatisfiedDependencyException). Der Spring-Test soll wegen des fehlgeschlagenen ApplicationContext-Aufbaus als Testfehler enden und Maven BUILD FAILURE melden. Dies ist keine fehlgeschlagene Test-Assertion. Es wurde kein Build ausgeführt; die genaue Wrapper-Kette und Ausgabe sind noch nicht beobachtet.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/service/AccountService.java"
+  ]
+}

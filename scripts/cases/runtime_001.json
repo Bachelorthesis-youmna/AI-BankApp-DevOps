@@ -1,0 +1,24 @@
+{
+  "case_id": "runtime_001",
+  "error_class": "runtime",
+  "changes": [
+    {
+      "file": "src/main/java/com/example/bankapp/config/SecurityConfig.java",
+      "old": "return new BCryptPasswordEncoder();",
+      "new": "return new BCryptPasswordEncoder(3);",
+      "role": "causal"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/model/Account.java",
+      "old": "// Getters and setters",
+      "new": "// Accessor methods",
+      "role": "harmless"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/service/AccountService.java",
+      "old": "// null means success",
+      "new": "// null indicates success",
+      "role": "harmless"
+    }
+  ]
+}
