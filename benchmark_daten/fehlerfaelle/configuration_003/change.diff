@@ -1,0 +1,46 @@
+diff --git a/pom.xml b/pom.xml
+index 1034a13..f0262ea 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -94,6 +94,15 @@
+ 			<plugin>
+ 				<groupId>org.springframework.boot</groupId>
+ 				<artifactId>spring-boot-maven-plugin</artifactId>
++				<executions>
++					<execution>
++						<id>build-info</id>
++						<phase>initialize</phase>
++						<goals>
++							<goal>build-inof</goal>
++						</goals>
++					</execution>
++				</executions>
+ 			</plugin>
+ 		</plugins>
+ 	</build>
+diff --git a/src/main/java/com/example/bankapp/model/Account.java b/src/main/java/com/example/bankapp/model/Account.java
+index a85b5c5..d7fd14a 100644
+--- a/src/main/java/com/example/bankapp/model/Account.java
++++ b/src/main/java/com/example/bankapp/model/Account.java
+@@ -39,7 +39,7 @@ public class Account implements UserDetails {
+         this.balance = BigDecimal.ZERO;
+     }
+ 
+-    // Getters and setters
++    // Accessor methods
+ 
+     public Long getId() {
+         return id;
+diff --git a/src/main/java/com/example/bankapp/service/AccountService.java b/src/main/java/com/example/bankapp/service/AccountService.java
+index 5fbffbf..3a4d6a2 100644
+--- a/src/main/java/com/example/bankapp/service/AccountService.java
++++ b/src/main/java/com/example/bankapp/service/AccountService.java
+@@ -89,7 +89,7 @@ public class AccountService implements UserDetailsService {
+         transactionRepository.save(new Transaction(amount, "Transfer Out", now, from));
+         transactionRepository.save(new Transaction(amount, "Transfer In", now, to));
+ 
+-        return null; // null means success
++        return null; // null indicates success
+     }
+ 
+     public List<Transaction> getTransactionHistory(Account account) {
