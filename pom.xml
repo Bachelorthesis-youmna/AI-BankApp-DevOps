@@ -27,7 +27,7 @@
 		<url/>
 	</scm>
 	<properties>
-		<java.version>21</java.version>
+		<java.version>22</java.version>
 		<!-- CVE Remediation: Pin Tomcat to patched version (10.1.40 and below have CRITICAL CVEs) -->
 		<tomcat.version>10.1.52</tomcat.version>
 		<!-- Fix GHSA-72hv-8253-57qq: Upgrade Jackson to 2.18.6 -->
