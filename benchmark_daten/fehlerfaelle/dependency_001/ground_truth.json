@@ -1,0 +1,11 @@
+{
+  "case_id": "dependency_001",
+  "error_class": "dependency",
+  "causal_file": "pom.xml",
+  "root_cause": "Bei der vorhandenen Dependency spring-boot-starter-data-jpa wird jakarta.persistence:jakarta.persistence-api transitiv ausgeschlossen. Die lokalen Original-POMs bestätigen den Pfad spring-boot-starter-data-jpa -> hibernate-core -> jakarta.persistence-api. Die unveränderten Produktivklassen Account und Transaction importieren jakarta.persistence.* und verwenden unter anderem Entity, Table und Id. Ohne die API fehlen diese Typen auf dem Compile-Klassenpfad. Unter dem bestehenden Docker-Runner (maven:3.9-eclipse-temurin-21, mvn -B clean test) soll deshalb die Kompilierung vor den Tests scheitern. Die Fehlerklasse dependency bezeichnet die ursächliche POM-Änderung; sichtbar wird ein Compilerfehler wegen fehlender Dependency-Klassen. Anders als bei Bogenliga wird keine nicht verfügbare Version verwendet. Eine Netzwerkstörung oder laufende MySQL-Datenbank ist für diesen Fehler nicht erforderlich. Die beiden Kommentaränderungen sind harmlos.",
+  "expected_error": "Erwartet werden Compilerdiagnosen wie package jakarta.persistence does not exist und cannot find symbol für Persistence-Annotationen in Account.java beziehungsweise Transaction.java sowie BUILD FAILURE. Ursache ist die ausgeschlossene Jakarta-Persistence-API, nicht ein Fehler im unveränderten Java-Code. Es wurde kein Build ausgeführt; genaue Meldungsreihenfolge und Build-Ergebnis sind noch nicht beobachtet.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/service/AccountService.java"
+  ]
+}

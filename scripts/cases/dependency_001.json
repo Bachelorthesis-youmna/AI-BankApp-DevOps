@@ -1,0 +1,24 @@
+{
+  "case_id": "dependency_001",
+  "error_class": "dependency",
+  "changes": [
+    {
+      "file": "pom.xml",
+      "old": "<artifactId>spring-boot-starter-data-jpa</artifactId>",
+      "new": "<artifactId>spring-boot-starter-data-jpa</artifactId>\r\n\t\t\t<exclusions>\r\n\t\t\t\t<exclusion>\r\n\t\t\t\t\t<groupId>jakarta.persistence</groupId>\r\n\t\t\t\t\t<artifactId>jakarta.persistence-api</artifactId>\r\n\t\t\t\t</exclusion>\r\n\t\t\t</exclusions>",
+      "role": "causal"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/model/Account.java",
+      "old": "// Getters and setters",
+      "new": "// Accessor methods",
+      "role": "harmless"
+    },
+    {
+      "file": "src/main/java/com/example/bankapp/service/AccountService.java",
+      "old": "// null means success",
+      "new": "// null indicates success",
+      "role": "harmless"
+    }
+  ]
+}
