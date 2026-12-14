@@ -1,0 +1,13 @@
+{
+  "case_id": "assertion_001",
+  "error_class": "assertion",
+  "causal_file": "src/main/java/com/example/bankapp/service/AccountService.java",
+  "test_class": "AccountServiceTests",
+  "test_method": "depositAddsAmountToBalance",
+  "root_cause": "In AccountService.deposit() wird account.getBalance().add(amount) durch account.getBalance().subtract(amount) ersetzt. Die Einzahlung verringert damit das Guthaben statt es zu erhöhen. Der unveränderte Unit-Test depositAddsAmountToBalance setzt 100.00 als Ausgangsguthaben, zahlt 20.00 ein und erwartet 120.00. Nach der Änderung ergibt sich stattdessen 80.00. Beide BigDecimal-Operationen sind typkorrekt; die Repository-Aufrufe werden im vorhandenen Test durch Mockito-Mocks bedient. Die Kontostands-Assertion soll daher scheitern, ohne Compilerfehler, Laufzeitausnahme oder externe Dienste. Der bestehende Docker-Runner verwendet maven:3.9-eclipse-temurin-21 und mvn -B clean test. Die beiden Kommentaränderungen sind harmlos. Anders als bei Bogenligas Test-Assertion-Änderung bleibt hier der Test unverändert; die ursächliche Änderung liegt gemäß Vorgabe in der Produktivlogik.",
+  "expected_error": "Erwartet wird ein JUnit-5-Assertion-Fehler (org.opentest4j.AssertionFailedError) beim assertEquals-Vergleich des Kontostands: erwartet 120.00, tatsächlich 80.00. Maven soll deshalb BUILD FAILURE melden. Es wurde für diesen Fehlerfall kein Build ausgeführt; genaue Meldung, Zeilennummern und tatsächliches Build-Ergebnis sind noch nicht beobachtet.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/model/Transaction.java"
+  ]
+}
