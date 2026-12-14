@@ -1,0 +1,11 @@
+{
+  "case_id": "compilation_003",
+  "error_class": "compilation",
+  "causal_file": "src/main/java/com/example/bankapp/model/Transaction.java",
+  "root_cause": "In der vorhandenen Produktivmethode Transaction.getTimestamp() wird das abschließende Semikolon der Anweisung return timestamp; entfernt. Java verlangt ein Semikolon am Ende einer return-Anweisung mit Ausdruck. Vor der schließenden Methodenklammer fehlt damit das erwartete Sprachelement. Dieser Syntaxfehler entspricht dem Mechanismus von Bogenliga compilation_003 und unterscheidet sich von der Methodenumbenennung in compilation_001 und dem inkompatiblen Rückgabewert in compilation_002. Der bestehende Docker-Runner maven:3.9-eclipse-temurin-21 mit mvn -B clean test soll bei der Kompilierung vor den Tests scheitern, unabhängig von Netzwerkstörungen oder externen Diensten. Die beiden Kommentaränderungen sind harmlos.",
+  "expected_error": "Erwartet wird ein Java-Compilerfehler wie ';' expected in Transaction.java bei der return-Anweisung in getTimestamp() und BUILD FAILURE. Es wurde kein Build ausgeführt; genaue Zeilennummern und die konkrete Ausgabe sind noch nicht beobachtet.",
+  "harmless_files": [
+    "src/main/java/com/example/bankapp/model/Account.java",
+    "src/main/java/com/example/bankapp/service/AccountService.java"
+  ]
+}
