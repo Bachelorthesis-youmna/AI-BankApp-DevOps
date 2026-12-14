@@ -89,7 +89,7 @@ public class AccountService implements UserDetailsService {
         transactionRepository.save(new Transaction(amount, "Transfer Out", now, from));
         transactionRepository.save(new Transaction(amount, "Transfer In", now, to));
 
-        return null; // null means success
+        return null; // null indicates success
     }
 
     public List<Transaction> getTransactionHistory(Account account) {
