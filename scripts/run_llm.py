@@ -115,6 +115,19 @@ def limit_lines(lines, indices):
 
 
 def extract_surefire_test_results(reports):
+    reports = sorted(
+        reports,
+        key=lambda item: (
+            not (
+                item[0].endswith(".xml")
+                and (
+                    "<failure" in item[1]
+                    or "<error" in item[1]
+                )
+            ),
+            not item[0].endswith(".xml")
+        )
+    )
     extracted = []
     for path, content in reports:
         if len(content) > 2_000_000:
@@ -526,6 +539,12 @@ def parse_arguments():
     )
     parser.add_argument("--case", help="z. B. compilation_001; sonst alle Fälle")
     parser.add_argument("--repeats", type=int, default=5)
+    parser.add_argument(
+        "--variants",
+        nargs="+",
+        choices=["v0", "v1", "v2"],
+        default=["v0", "v1", "v2"]
+    )
     parser.add_argument("--dry-run", action="store_true", help="Nur Prompts speichern")
 
     args = parser.parse_args()
@@ -622,7 +641,15 @@ def main():
     prepared = []
     for name in chosen:
         case = load_benchmark_case_from_git(name)
-        prepared.append((case, prepare(case)))
+        variants = prepare(case)
+
+        selected = {
+            name: request
+            for name, request in variants.items()
+            if name in args.variants
+        }
+
+        prepared.append((case, selected))
 
     output = REPO / "benchmark_daten/llm_ergebnisse"
 
