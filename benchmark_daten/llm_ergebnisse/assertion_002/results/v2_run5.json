@@ -2,7 +2,7 @@
   "case_id": "assertion_002",
   "variant": "v2",
   "repeat": 5,
-  "commit": "0995ad17d6ec4087172cab3fcf5071b2d836e342",
+  "commit": "9ba98ea254656762ab3cdbc4a3e6343a042e2e35",
   "model": "deepseek-v4-flash-0731",
   "parameters": {
     "temperature": 0,
@@ -18,7 +18,7 @@
     },
     {
       "role": "user",
-      "content": "{\"maven_errors\": [{\"line\": 1048, \"text\": \"[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.149 s <<< FAILURE! -- in com.example.bankapp.service.AccountServiceTests\"}, {\"line\": 1049, \"text\": \"[ERROR] com.example.bankapp.service.AccountServiceTests.withdrawAllowsEntireBalance -- Time elapsed: 0.033 s <<< FAILURE!\"}, {\"line\": 1065, \"text\": \"[ERROR] Failures: \"}, {\"line\": 1066, \"text\": \"[ERROR]   AccountServiceTests.withdrawAllowsEntireBalance:55 expected: <true> but was: <false>\"}, {\"line\": 1068, \"text\": \"[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0\"}, {\"line\": 1071, \"text\": \"[INFO] BUILD FAILURE\"}, {\"line\": 1076, \"text\": \"[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project bankapp: There are test failures.\"}, {\"line\": 1077, \"text\": \"[ERROR] \"}, {\"line\": 1078, \"text\": \"[ERROR] See /workspace/target/surefire-reports for the individual test results.\"}, {\"line\": 1079, \"text\": \"[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\"}, {\"line\": 1080, \"text\": \"[ERROR] -> [Help 1]\"}, {\"line\": 1081, \"text\": \"[ERROR] \"}, {\"line\": 1082, \"text\": \"[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\"}, {\"line\": 1083, \"text\": \"[ERROR] Re-run Maven using the -X switch to enable full debug logging.\"}, {\"line\": 1084, \"text\": \"[ERROR] \"}, {\"line\": 1085, \"text\": \"[ERROR] For more information about the errors and possible solutions, please read the following articles:\"}, {\"line\": 1086, \"text\": \"[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\"}], \"test_information\": {\"log_lines\": [{\"line\": 1048, \"text\": \"[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.149 s <<< FAILURE! -- in com.example.bankapp.service.AccountServiceTests\"}, {\"line\": 1049, \"text\": \"[ERROR] com.example.bankapp.service.AccountServiceTests.withdrawAllowsEntireBalance -- Time elapsed: 0.033 s <<< FAILURE!\"}, {\"line\": 1065, \"text\": \"[ERROR] Failures: \"}, {\"line\": 1068, \"text\": \"[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0\"}], \"surefire\": {\"status\": \"not_saved\", \"reports\": []}}, \"project_stacktraces\": [{\"line\": 1057, \"text\": \"\\tat com.example.bankapp.service.AccountServiceTests.withdrawAllowsEntireBalance(AccountServiceTests.java:55)\"}], \"context\": [{\"line\": 1046, \"text\": \"[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.80 s -- in com.example.bankapp.BankappApplicationTests\"}, {\"line\": 1047, \"text\": \"[INFO] Running com.example.bankapp.service.AccountServiceTests\"}, {\"line\": 1050, \"text\": \"org.opentest4j.AssertionFailedError: expected: <true> but was: <false>\"}, {\"line\": 1051, \"text\": \"\\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\"}, {\"line\": 1055, \"text\": \"\\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)\"}, {\"line\": 1056, \"text\": \"\\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)\"}, {\"line\": 1058, \"text\": \"\\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\"}, {\"line\": 1059, \"text\": \"\\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\"}, {\"line\": 1063, \"text\": \"[INFO] Results:\"}, {\"line\": 1064, \"text\": \"[INFO] \"}, {\"line\": 1067, \"text\": \"[INFO] \"}, {\"line\": 1069, \"text\": \"[INFO] \"}, {\"line\": 1070, \"text\": \"[INFO] ------------------------------------------------------------------------\"}, {\"line\": 1072, \"text\": \"[INFO] ------------------------------------------------------------------------\"}, {\"line\": 1073, \"text\": \"[INFO] Total time:  51.780 s\"}, {\"line\": 1074, \"text\": \"[INFO] Finished at: 2026-12-14T22:05:18Z\"}, {\"line\": 1075, \"text\": \"[INFO] ------------------------------------------------------------------------\"}], \"omitted_lines\": 1051, \"change_diff\": \"diff --git a/src/main/java/com/example/bankapp/model/Account.java b/src/main/java/com/example/bankapp/model/Account.java\\nindex a85b5c5..d7fd14a 100644\\n--- a/src/main/java/com/example/bankapp/model/Account.java\\n+++ b/src/main/java/com/example/bankapp/model/Account.java\\n@@ -39,7 +39,7 @@ public class Account implements UserDetails {\\n         this.balance = BigDecimal.ZERO;\\n     }\\n \\n-    // Getters and setters\\n+    // Accessor methods\\n \\n     public Long getId() {\\n         return id;\\ndiff --git a/src/main/java/com/example/bankapp/model/Transaction.java b/src/main/java/com/example/bankapp/model/Transaction.java\\nindex 799de06..d578537 100644\\n--- a/src/main/java/com/example/bankapp/model/Transaction.java\\n+++ b/src/main/java/com/example/bankapp/model/Transaction.java\\n@@ -7,7 +7,7 @@ import java.time.LocalDateTime;\\n \\n @Entity\\n @Table(name = \\\"transactions\\\")\\n-public class Transaction {\\n+public class Transaction { // Records a banking transaction.\\n \\n     @Id\\n     @GeneratedValue(strategy = GenerationType.IDENTITY)\\ndiff --git a/src/main/java/com/example/bankapp/service/AccountService.java b/src/main/java/com/example/bankapp/service/AccountService.java\\nindex 5fbffbf..1694a2a 100644\\n--- a/src/main/java/com/example/bankapp/service/AccountService.java\\n+++ b/src/main/java/com/example/bankapp/service/AccountService.java\\n@@ -56,7 +56,7 @@ public class AccountService implements UserDetailsService {\\n \\n     @Transactional\\n     public boolean withdraw(Account account, BigDecimal amount) {\\n-        if (account.getBalance().compareTo(amount) < 0) {\\n+        if (account.getBalance().compareTo(amount) <= 0) {\\n             return false;\\n         }\\n         account.setBalance(account.getBalance().subtract(amount));\"}"
+      "content": "{\"maven_errors\": [{\"line\": 1048, \"text\": \"[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.149 s <<< FAILURE! -- in com.example.bankapp.service.AccountServiceTests\"}, {\"line\": 1049, \"text\": \"[ERROR] com.example.bankapp.service.AccountServiceTests.withdrawAllowsEntireBalance -- Time elapsed: 0.033 s <<< FAILURE!\"}, {\"line\": 1065, \"text\": \"[ERROR] Failures: \"}, {\"line\": 1066, \"text\": \"[ERROR]   AccountServiceTests.withdrawAllowsEntireBalance:55 expected: <true> but was: <false>\"}, {\"line\": 1068, \"text\": \"[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0\"}, {\"line\": 1071, \"text\": \"[INFO] BUILD FAILURE\"}, {\"line\": 1076, \"text\": \"[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project bankapp: There are test failures.\"}, {\"line\": 1077, \"text\": \"[ERROR] \"}, {\"line\": 1078, \"text\": \"[ERROR] See /workspace/target/surefire-reports for the individual test results.\"}, {\"line\": 1079, \"text\": \"[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\"}, {\"line\": 1080, \"text\": \"[ERROR] -> [Help 1]\"}, {\"line\": 1081, \"text\": \"[ERROR] \"}, {\"line\": 1082, \"text\": \"[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\"}, {\"line\": 1083, \"text\": \"[ERROR] Re-run Maven using the -X switch to enable full debug logging.\"}, {\"line\": 1084, \"text\": \"[ERROR] \"}, {\"line\": 1085, \"text\": \"[ERROR] For more information about the errors and possible solutions, please read the following articles:\"}, {\"line\": 1086, \"text\": \"[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\"}], \"test_information\": {\"log_lines\": [{\"line\": 1048, \"text\": \"[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.149 s <<< FAILURE! -- in com.example.bankapp.service.AccountServiceTests\"}, {\"line\": 1049, \"text\": \"[ERROR] com.example.bankapp.service.AccountServiceTests.withdrawAllowsEntireBalance -- Time elapsed: 0.033 s <<< FAILURE!\"}, {\"line\": 1065, \"text\": \"[ERROR] Failures: \"}, {\"line\": 1068, \"text\": \"[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0\"}], \"surefire\": {\"status\": \"available\", \"reports\": [{\"report\": \"TEST-com.example.bankapp.service.AccountServiceTests.xml\", \"failed_tests\": [{\"test\": \"withdrawAllowsEntireBalance\", \"class\": \"com.example.bankapp.service.AccountServiceTests\", \"type\": \"org.opentest4j.AssertionFailedError\", \"message\": \"expected: <true> but was: <false>\", \"trace\": \"org.opentest4j.AssertionFailedError: expected: <true> but was: <false>\\n\\tat com.example.bankapp.service.AccountServiceTests.withdrawAllowsEntireBalance(AccountServiceTests.java:55)\"}]}, {\"report\": \"TEST-com.example.bankapp.BankappApplicationTests.xml\", \"failed_tests\": []}, {\"report\": \"com.example.bankapp.BankappApplicationTests.txt\", \"text\": \"-------------------------------------------------------------------------------\\nTest set: com.example.bankapp.BankappApplicationTests\\n-------------------------------------------------------------------------------\\nTests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.67 s -- in com.example.bankapp.BankappApplicationTests\\n\"}, {\"report\": \"com.example.bankapp.service.AccountServiceTests.txt\", \"text\": \"-------------------------------------------------------------------------------\\nTest set: com.example.bankapp.service.AccountServiceTests\\n-------------------------------------------------------------------------------\\nTests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.729 s <<< FAILURE! -- in com.example.bankapp.service.AccountServiceTests\\ncom.example.bankapp.service.AccountServiceTests.withdrawAllowsEntireBalance -- Time elapsed: 0.043 s <<< FAILURE!\\norg.opentest4j.AssertionFailedError: expected: <true> but was: <false>\\n\\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\\n\\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\\n\\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\\n\\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)\\n\\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)\\n\\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)\\n\\tat com.example.bankapp.service.AccountServiceTests.withdrawAllowsEntireBalance(AccountServiceTests.java:55)\\n\\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\\n\\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\\n\\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\\n\\n\"}]}}, \"project_stacktraces\": [{\"line\": 1057, \"text\": \"\\tat com.example.bankapp.service.AccountServiceTests.withdrawAllowsEntireBalance(AccountServiceTests.java:55)\"}], \"context\": [{\"line\": 1046, \"text\": \"[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.80 s -- in com.example.bankapp.BankappApplicationTests\"}, {\"line\": 1047, \"text\": \"[INFO] Running com.example.bankapp.service.AccountServiceTests\"}, {\"line\": 1050, \"text\": \"org.opentest4j.AssertionFailedError: expected: <true> but was: <false>\"}, {\"line\": 1051, \"text\": \"\\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\"}, {\"line\": 1055, \"text\": \"\\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)\"}, {\"line\": 1056, \"text\": \"\\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)\"}, {\"line\": 1058, \"text\": \"\\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\"}, {\"line\": 1059, \"text\": \"\\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\"}, {\"line\": 1063, \"text\": \"[INFO] Results:\"}, {\"line\": 1064, \"text\": \"[INFO] \"}, {\"line\": 1067, \"text\": \"[INFO] \"}, {\"line\": 1069, \"text\": \"[INFO] \"}, {\"line\": 1070, \"text\": \"[INFO] ------------------------------------------------------------------------\"}, {\"line\": 1072, \"text\": \"[INFO] ------------------------------------------------------------------------\"}, {\"line\": 1073, \"text\": \"[INFO] Total time:  51.780 s\"}, {\"line\": 1074, \"text\": \"[INFO] Finished at: 2026-12-14T22:05:18Z\"}, {\"line\": 1075, \"text\": \"[INFO] ------------------------------------------------------------------------\"}], \"omitted_lines\": 1051, \"change_diff\": \"diff --git a/src/main/java/com/example/bankapp/model/Account.java b/src/main/java/com/example/bankapp/model/Account.java\\nindex a85b5c5..d7fd14a 100644\\n--- a/src/main/java/com/example/bankapp/model/Account.java\\n+++ b/src/main/java/com/example/bankapp/model/Account.java\\n@@ -39,7 +39,7 @@ public class Account implements UserDetails {\\n         this.balance = BigDecimal.ZERO;\\n     }\\n \\n-    // Getters and setters\\n+    // Accessor methods\\n \\n     public Long getId() {\\n         return id;\\ndiff --git a/src/main/java/com/example/bankapp/model/Transaction.java b/src/main/java/com/example/bankapp/model/Transaction.java\\nindex 799de06..d578537 100644\\n--- a/src/main/java/com/example/bankapp/model/Transaction.java\\n+++ b/src/main/java/com/example/bankapp/model/Transaction.java\\n@@ -7,7 +7,7 @@ import java.time.LocalDateTime;\\n \\n @Entity\\n @Table(name = \\\"transactions\\\")\\n-public class Transaction {\\n+public class Transaction { // Records a banking transaction.\\n \\n     @Id\\n     @GeneratedValue(strategy = GenerationType.IDENTITY)\\ndiff --git a/src/main/java/com/example/bankapp/service/AccountService.java b/src/main/java/com/example/bankapp/service/AccountService.java\\nindex 5fbffbf..1694a2a 100644\\n--- a/src/main/java/com/example/bankapp/service/AccountService.java\\n+++ b/src/main/java/com/example/bankapp/service/AccountService.java\\n@@ -56,7 +56,7 @@ public class AccountService implements UserDetailsService {\\n \\n     @Transactional\\n     public boolean withdraw(Account account, BigDecimal amount) {\\n-        if (account.getBalance().compareTo(amount) < 0) {\\n+        if (account.getBalance().compareTo(amount) <= 0) {\\n             return false;\\n         }\\n         account.setBalance(account.getBalance().subtract(amount));\"}"
     }
   ],
   "provided_lines": [
@@ -58,9 +58,9 @@
     1085,
     1086
   ],
-  "input_sha256": "5523719ba60d712570f3fa8015fa3e8d5b25f63f9f8480e179974fceee3cf1ee",
+  "input_sha256": "f88f32f4d8670e16700aa1e3c8544c78a0c7903be3e833bf484a26ac9092cbcc",
   "status": "completed",
-  "raw_answer": "{\n  \"error_class\": \"assertion\",\n  \"causal_file\": \"src/main/java/com/example/bankapp/service/AccountService.java\",\n  \"candidate_files\": [\n    \"src/main/java/com/example/bankapp/service/AccountService.java\",\n    \"src/test/java/com/example/bankapp/service/AccountServiceTests.java\"\n  ],\n  \"root_cause\": \"In AccountService.withdraw wurde die Bedingung von `account.getBalance().compareTo(amount) < 0` auf `<= 0` geändert. Dadurch wird eine Abhebung des gesamten Kontostands (balance == amount) abgelehnt, obwohl der Test withdrawAllowsEntireBalance genau dieses Verhalten erwartet.\",\n  \"evidence_lines\": [\n    {\n      \"line\": 1050,\n      \"text\": \"org.opentest4j.AssertionFailedError: expected: <true> but was: <false>\"\n    },\n    {\n      \"line\": 1057,\n      \"text\": \"\\tat com.example.bankapp.service.AccountServiceTests.withdrawAllowsEntireBalance(AccountServiceTests.java:55)\"\n    },\n    {\n      \"line\": 1066,\n      \"text\": \"[ERROR]   AccountServiceTests.withdrawAllowsEntireBalance:55 expected: <true> but was: <false>\"\n    }\n  ],\n  \"confidence\": 0.95,\n  \"alternative_explanations\": [\n    \"Falls der Test absichtlich eine andere Geschäftsregel prüfen sollte, müsste die Testlogik überprüft werden; der Testname und die vorhandene Diff-Änderung sprechen jedoch klar für einen Fehler in der Service-Methode.\"\n  ],\n  \"suggested_fix\": \"In src/main/java/com/example/bankapp/service/AccountService.java die Bedingung in der withdraw-Methode von `<= 0` zurück auf `< 0` ändern, damit ein Konto mit ausreichendem Guthaben den gesamten Betrag abheben kann.\"\n}",
+  "raw_answer": "{\n  \"error_class\": \"assertion\",\n  \"causal_file\": \"src/main/java/com/example/bankapp/service/AccountService.java\",\n  \"candidate_files\": [\n    \"src/main/java/com/example/bankapp/service/AccountService.java\",\n    \"src/test/java/com/example/bankapp/service/AccountServiceTests.java\"\n  ],\n  \"root_cause\": \"The withdraw method was changed from `compareTo(amount) < 0` to `compareTo(amount) <= 0`, so withdrawing exactly the entire balance now returns false. The test `withdrawAllowsEntireBalance` expects that withdrawing the full balance is allowed, causing the assertion failure.\",\n  \"evidence_lines\": [\n    {\n      \"line\": 1066,\n      \"text\": \"[ERROR]   AccountServiceTests.withdrawAllowsEntireBalance:55 expected: <true> but was: <false>\"\n    },\n    {\n      \"line\": 1050,\n      \"text\": \"org.opentest4j.AssertionFailedError: expected: <true> but was: <false>\"\n    },\n    {\n      \"line\": 1057,\n      \"text\": \"\\tat com.example.bankapp.service.AccountServiceTests.withdrawAllowsEntireBalance(AccountServiceTests.java:55)\"\n    }\n  ],\n  \"confidence\": 0.9,\n  \"alternative_explanations\": [\n    \"If the business rule intentionally requires a positive remaining balance after withdrawal, the test expectation would be wrong instead of the service logic.\"\n  ],\n  \"suggested_fix\": \"Change the condition in AccountService.withdraw back to `if (account.getBalance().compareTo(amount) < 0)` so that withdrawing the entire balance is allowed, matching the test's expected behavior.\"\n}",
   "parsed_answer": {
     "error_class": "assertion",
     "causal_file": "src/main/java/com/example/bankapp/service/AccountService.java",
@@ -68,8 +68,12 @@
       "src/main/java/com/example/bankapp/service/AccountService.java",
       "src/test/java/com/example/bankapp/service/AccountServiceTests.java"
     ],
-    "root_cause": "In AccountService.withdraw wurde die Bedingung von `account.getBalance().compareTo(amount) < 0` auf `<= 0` geändert. Dadurch wird eine Abhebung des gesamten Kontostands (balance == amount) abgelehnt, obwohl der Test withdrawAllowsEntireBalance genau dieses Verhalten erwartet.",
+    "root_cause": "The withdraw method was changed from `compareTo(amount) < 0` to `compareTo(amount) <= 0`, so withdrawing exactly the entire balance now returns false. The test `withdrawAllowsEntireBalance` expects that withdrawing the full balance is allowed, causing the assertion failure.",
     "evidence_lines": [
+      {
+        "line": 1066,
+        "text": "[ERROR]   AccountServiceTests.withdrawAllowsEntireBalance:55 expected: <true> but was: <false>"
+      },
       {
         "line": 1050,
         "text": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
@@ -77,22 +81,22 @@
       {
         "line": 1057,
         "text": "\tat com.example.bankapp.service.AccountServiceTests.withdrawAllowsEntireBalance(AccountServiceTests.java:55)"
-      },
-      {
-        "line": 1066,
-        "text": "[ERROR]   AccountServiceTests.withdrawAllowsEntireBalance:55 expected: <true> but was: <false>"
       }
     ],
-    "confidence": 0.95,
+    "confidence": 0.9,
     "alternative_explanations": [
-      "Falls der Test absichtlich eine andere Geschäftsregel prüfen sollte, müsste die Testlogik überprüft werden; der Testname und die vorhandene Diff-Änderung sprechen jedoch klar für einen Fehler in der Service-Methode."
+      "If the business rule intentionally requires a positive remaining balance after withdrawal, the test expectation would be wrong instead of the service logic."
     ],
-    "suggested_fix": "In src/main/java/com/example/bankapp/service/AccountService.java die Bedingung in der withdraw-Methode von `<= 0` zurück auf `< 0` ändern, damit ein Konto mit ausreichendem Guthaben den gesamten Betrag abheben kann."
+    "suggested_fix": "Change the condition in AccountService.withdraw back to `if (account.getBalance().compareTo(amount) < 0)` so that withdrawing the entire balance is allowed, matching the test's expected behavior."
   },
   "validation": {
     "valid": true,
     "issues": [],
     "evidence": [
+      {
+        "line": 1066,
+        "valid": true
+      },
       {
         "line": 1050,
         "valid": true
@@ -100,28 +104,26 @@
       {
         "line": 1057,
         "valid": true
-      },
-      {
-        "line": 1066,
-        "valid": true
       }
     ],
     "note": "Keine Bewertung der technischen Ursache gegen Ground Truth"
   },
   "usage": {
-    "completion_tokens": 1958,
-    "prompt_tokens": 2134,
-    "total_tokens": 4092,
+    "completion_tokens": 1055,
+    "prompt_tokens": 2722,
+    "total_tokens": 3777,
     "completion_tokens_details": {
       "accepted_prediction_tokens": null,
       "audio_tokens": null,
-      "reasoning_tokens": 1512,
+      "reasoning_tokens": 675,
       "rejected_prediction_tokens": null,
       "text_tokens": null
     },
-    "prompt_tokens_details": null
+    "prompt_tokens_details": null,
+    "cost": 0.0,
+    "cost_currency": "EUR"
   },
   "finish_reason": "stop",
   "model_returned": "deepseek-v4-flash-0731",
-  "duration_seconds": 28.486
+  "duration_seconds": 7.287
 }
