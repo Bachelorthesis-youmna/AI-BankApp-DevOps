@@ -153,8 +153,12 @@ def calculate_macro_f1(results, ground_truths):
     return sum(scores) / len(scores)
 
 
-def evaluate_variant(results, variant, ground_truths, project_files, ratings):
-    all_selected = [r for r in results if r["variant"] == variant]
+def evaluate_variant(results, variant, ground_truths, project_files, ratings, repeat=None):
+    all_selected = [
+        r for r in results
+        if r["variant"] == variant
+        and (repeat is None or str(r["repeat"]) == str(repeat))
+    ]
     statuses = Counter(r.get("status") for r in all_selected)
 
     selected = [
@@ -233,7 +237,7 @@ def evaluate_variant(results, variant, ground_truths, project_files, ratings):
     top3 = top3_hits / total if total else 0
     macro_f1 = calculate_macro_f1(selected, ground_truths) if selected else 0
 
-    print("Variante:", variant)
+    print("Variante:", variant, "| Wiederholung:", repeat if repeat is not None else "Gesamt")
     print("Ergebnisse:", total)
     print(f"Abgeschlossen: {statuses['completed']}")
     print(f"API-Fehler: {statuses['api_error']}")
@@ -344,6 +348,16 @@ def main():
             project_files,
             ratings
         )
+
+        for repeat in range(1, 6):
+            evaluate_variant(
+                results,
+                variant,
+                ground_truths,
+                project_files,
+                ratings,
+                repeat=repeat
+            )
 
 if __name__ == "__main__":
     main()
